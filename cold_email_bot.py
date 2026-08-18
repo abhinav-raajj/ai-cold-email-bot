@@ -201,77 +201,91 @@ def research_company(company_name, website_url):
 # ──────────────────────────────────────────────
 
 TEMPLATES = [
-    # Template 1: Product-Focused
+    # Template 1: Funding Hook — Professional
     {
-        "subject": "Quick question about {company_name}'s product roadmap",
-        "body": """Hi {contact_first_name},
+        "subject": "{your_name} — Product Intern Inquiry | {company_name}",
+        "body": """Dear {contact_first_name},
+
+Congratulations to {company_name} on {funding}. The growth in the {sector} space is exciting, and your team's execution has been impressive to follow.
+
+My name is {your_name}, and I am a {year} {major} student at {university}. I currently serve as {experience_line}
+
+Given {company_name}'s trajectory, I believe my experience in scaling early-stage products and working with cross-functional teams would allow me to contribute meaningfully to your product team. I have attached my resume for your reference.
+
+Would you be open to a brief 10-minute conversation at your convenience? I would love to discuss how I can add value to {company_name} as a Product Management Intern starting {available_from} ({duration}).
+
+Thank you for your time.
+
+Warm regards,
+{your_name}
+{university} | {major}
+{portfolio}
+{linkedin}"""
+    },
+    # Template 2: Product Insight — Professional
+    {
+        "subject": "{your_name} | PM Internship — {company_name}",
+        "body": """Dear {contact_first_name},
+
+I have been closely following {company_name}'s work in {sector}, and I am particularly impressed by your approach to {sector_specific_angle}. It aligns closely with the product challenges I have been working on.
+
+My name is {your_name}, a {year} student at {university} ({major}). Most recently, I have been {experience_line}
+
+I also {experience_bullet_2}
+
+I am looking for a Product Management internship starting {available_from} ({duration}), and I believe {company_name} is where I can contribute the most — given my experience in {skills_short} and building products from 0 to 1. My resume is attached for your review.
+
+Would a brief 10-minute call work for you sometime this week?
+
+Thank you for considering my request.
+
+Best regards,
+{your_name}
+{university} | {major}
+{portfolio}
+{linkedin}"""
+    },
+    # Template 3: Value-First — Professional
+    {
+        "subject": "Product Internship Inquiry — {your_name} | {university}",
+        "body": """Dear {contact_first_name},
 
 {personalized_opener}
 
-I'm {your_name}, a {year} {major} student at {university}. I'm deeply interested in product management and have been following {company_name}'s journey in the {sector} space.
+I am {your_name}, a {year} {major} student at {university}. I have spent time studying {company_name}'s product and believe there is a significant opportunity in {sector_specific_angle} — a space I have hands-on experience in.
 
-{value_prop}
+In my current role, I have been {experience_line} Additionally, {experience_bullet_2}
 
-I'm looking for a PM internship starting {available_from} ({duration}) and would love to contribute to {company_name}'s product team. I've attached my resume for reference.
+I would welcome the opportunity to contribute to {company_name}'s product roadmap as a PM Intern starting {available_from} ({duration}). I bring {skills_short} and a strong bias for execution. My resume is attached.
 
-Would you be open to a 10-minute chat this week?
+Would you have 10 minutes for a quick call? I would be grateful for the opportunity to discuss this further.
 
-Best,
+Sincerely,
 {your_name}
+{university} | {major}
+{portfolio}
 {linkedin}"""
     },
-    # Template 2: Funding Congratulations
+    # Template 4: Direct & Confident — Professional
     {
-        "subject": "Congrats on the raise — {company_name}",
-        "body": """Hi {contact_first_name},
+        "subject": "{your_name} — PM Intern Application | {company_name}",
+        "body": """Dear {contact_first_name},
 
-Congrats to {company_name} on {funding} — the {sector} space is heating up and your team is clearly building something meaningful.
+I am writing to express my interest in a Product Management internship at {company_name}. Your work in {sector} is exactly the kind of high-impact challenge I want to work on.
 
-I'm {your_name}, a {year} {major} student at {university} with a focus on product strategy. {experience_line}
+A brief introduction: I am {your_name}, a {year} {major} student at {university}. Here is what I bring:
 
-As you scale the team post-raise, I'd love to contribute as a PM intern (starting {available_from}, {duration}). I bring {skills_short} and a genuine passion for building products users love.
+1. {experience_bullet_1}
+2. {experience_bullet_2}
 
-Resume attached for your reference. Would love a quick chat if you have 10 minutes.
+I am available from {available_from} for {duration} and would be excited to contribute to {company_name}'s growth. I have attached my resume for your review.
 
-Best,
+Could we schedule a brief 10-minute call at your convenience? I would love to share how my experience aligns with what {company_name} is building.
+
+With appreciation,
 {your_name}
-{linkedin}"""
-    },
-    # Template 3: Value-First
-    {
-        "subject": "Idea for {company_name}'s growth — from a PM student",
-        "body": """Hi {contact_first_name},
-
-{personalized_opener}
-
-I'm {your_name} from {university} ({year}, {major}). I've spent time studying {company_name}'s product and believe there's an interesting opportunity in {sector_specific_angle}.
-
-{experience_line}
-
-I'm seeking a PM internship starting {available_from} ({duration}) — I'd bring {skills_short} and a data-driven approach to product decisions. Resume attached.
-
-Would a brief 10-minute call work for you this week?
-
-Best,
-{your_name}
-{linkedin}"""
-    },
-    # Template 4: Direct & Concise
-    {
-        "subject": "PM Intern — {company_name} | {your_name}",
-        "body": """Hi {contact_first_name},
-
-I'll keep this short: I'm a {year} {major} student at {university} who wants to build products at a high-growth startup. {company_name}'s work in {sector} is exactly the kind of challenge I'm looking for.
-
-What I bring:
-- {experience_bullet_1}
-- {experience_bullet_2}
-
-Available from {available_from} for {duration}. Resume attached.
-
-10 minutes for a quick chat?
-
-{your_name}
+{university} | {major}
+{portfolio}
 {linkedin}"""
     },
 ]
@@ -398,40 +412,62 @@ def generate_email_ai(row, config, company_info=""):
     sector = str(row.get("sector", "")).strip()
     funding = str(row.get("funding", "")).strip()
 
-    prompt = f"""You are an expert cold email writer. Write a SHORT, highly convincing cold email for a PM internship.
+    prompt = f"""You are a professional cold email copywriter specializing in high-conversion internship outreach emails. Write a PROFESSIONAL cold email for a Product Management internship application.
 
-RULES (CRITICAL — follow every single one or the email will go to spam):
-- MAXIMUM 100 words in the body. Be brutally concise.
-- NO generic phrases ("I am writing to express interest", "I am passionate").
-- Start with a specific, customized hook about the COMPANY (their product, sector, or recent funding).
-- Explicitly state how my background ALIGNS with their specific company/product challenges.
-- Explicitly state what I BRING TO THE TABLE (reference my key experience below, especially FinStocks AI or PrepPilot).
-- Be conversational, confident, and human — like an experienced PM messaging a founder.
-- End with ONE clear, low-friction ask: "Would you be open to a 10-minute chat next week?"
-- Do NOT use bullet points, bolding, or weird formatting. Make it flow naturally as plain text.
+TONE & STYLE RULES (CRITICAL):
+- Tone must be PROFESSIONAL and POLISHED — like a well-crafted cover letter, not a casual text.
+- Use "Dear [First Name]," as the greeting. Never "Hey" or just "Hi".
+- The sender MUST introduce themselves with their FULL NAME: "{profile['name']}".
+- Use proper grammar. Write "I am" not "I'm". Write "I have" not "I've". Write "I would" not "I'd".
+- End with a proper professional sign-off that includes the sender's full name, university, and contact info.
+
+CONTENT RULES:
+- Start with a specific, researched hook about the COMPANY — reference their product, recent funding, or sector.
+- In the SECOND paragraph, introduce the sender by full name and explicitly state their KEY achievements (FinStocks AI scaling, PrepPilot, IIT Hyderabad). These must appear naturally.
+- In the THIRD paragraph, clearly articulate HOW the sender's background ALIGNS with the company's specific challenges.
+- End with a polite, low-friction call-to-action asking for a 10-minute call.
+- Keep the email between 120-150 words. Professional but concise.
+- Mention that the resume is attached.
+
+ANTI-SPAM RULES:
+- Do NOT use ALL CAPS anywhere.
+- Do NOT use exclamation marks (!) — they trigger spam filters.
+- Do NOT use words like "free", "guarantee", "opportunity of a lifetime", "act now".
+- Do NOT use bullet points or special formatting. Write in flowing paragraphs.
+- Do NOT use emojis.
 
 COMPANY INFO:
 - Company: {company_name}
 - Contact: {contact_first} ({row.get('contact_title', 'Founder')})
 - Sector: {sector}
 - Funding: {funding}
-- What they do: {company_info[:300] if company_info else 'Not available — tailor to their sector naturally'}
+- What they do: {company_info[:300] if company_info else 'Use the sector and company name to craft a relevant hook'}
 
-ABOUT ME (the sender):
-- Name: {profile['name']}
+SENDER INFO:
+- Full Name: {profile['name']}
 - University: {profile['university']} ({profile['year']}, {profile['major']})
 - Skills: {', '.join(profile.get('skills', []))}
-- Key experience 1: {profile.get('experience_bullets', ['Product strategy'])[0]}
-- Key experience 2: {profile.get('experience_bullets', ['User research'])[-1]}
+- Key Achievement 1: {profile.get('experience_bullets', ['Product strategy and execution'])[0]}
+- Key Achievement 2: {profile.get('experience_bullets', ['Built AI products'])[-1]}
+- Contact: {profile.get('portfolio', '')}
+- LinkedIn: {profile.get('linkedin', '')}
 - Looking for: PM internship starting {profile.get('available_from', 'January 2027')} for {profile.get('duration', '6 months')}
 
-OUTPUT FORMAT (return EXACTLY this, nothing else):
-SUBJECT: [Catchy, personalized subject line under 7 words]
+OUTPUT FORMAT (return EXACTLY this structure, nothing else):
+SUBJECT: {profile['name']} — Product Intern Inquiry | {company_name}
 BODY:
-[Email body here]
+Dear {contact_first},
 
-Best,
+[Paragraph 1: Company-specific hook]
+
+[Paragraph 2: Self-introduction with full name + key achievements]
+
+[Paragraph 3: Alignment + ask for a 10-minute call]
+
+Warm regards,
 {profile['name']}
+{profile['university']} | {profile['major']}
+{profile.get('portfolio', '')}
 {profile.get('linkedin', '')}
 """
 
