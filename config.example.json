@@ -1,0 +1,36 @@
+{
+    "your_profile": {
+        "name": "YOUR NAME",
+        "university": "YOUR UNIVERSITY",
+        "year": "YOUR CURRENT YEAR (e.g., Pre-final year)",
+        "major": "YOUR MAJOR",
+        "skills": ["Skill 1", "Skill 2", "Skill 3", "Skill 4"],
+        "experience_bullets": [
+            "Your most impressive achievement or work experience here. (e.g., Led product at X, scaled to Y users).",
+            "Your second most impressive project or experience here."
+        ],
+        "linkedin": "https://linkedin.com/in/YOUR_PROFILE",
+        "portfolio": "YOUR_PORTFOLIO_OR_PHONE",
+        "looking_for": "ROLE YOU ARE LOOKING FOR (e.g., Product Management Intern)",
+        "available_from": "START DATE",
+        "duration": "DURATION (e.g., 3-6 months)"
+    },
+
+    "gmail": {
+        "sender_email": "YOUR_EMAIL@gmail.com",
+        "app_password": "YOUR_16_CHAR_APP_PASSWORD",
+        "sender_display_name": "YOUR NAME"
+    },
+
+    "settings": {
+        "cv_path": "Your_Resume_Name.pdf",
+        "database_path": "sample_database.csv",
+        "dry_run": true,
+        "delay_min_seconds": 45,
+        "delay_max_seconds": 120,
+        "gemini_api_key": "YOUR_GEMINI_API_KEY",
+        "use_ai_personalization": true,
+        "log_file": "email_log.csv",
+        "sent_tracker": "sent_emails.json"
+    }
+}

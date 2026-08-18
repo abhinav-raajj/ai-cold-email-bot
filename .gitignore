@@ -1,0 +1,17 @@
+# Ignore configuration files with sensitive API keys and passwords
+config.json
+
+# Ignore resumes and personal documents
+*.pdf
+*.docx
+
+# Ignore bot tracking and log files
+email_log.csv
+sent_emails.json
+
+# Python standard ignores
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
